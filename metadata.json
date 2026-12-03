@@ -1,0 +1,6 @@
+{
+  "name": "Loft22 Apartments",
+  "description": "Brand-new 3-bedroom, 2-bath apartments at 13400 N 22nd St in North Phoenix. Explore available units, take a virtual tour, and submit your rental application directly.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

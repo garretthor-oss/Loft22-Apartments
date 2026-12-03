@@ -1,0 +1,62 @@
+{
+  "units": [
+    {
+      "id": "Unit 5",
+      "floor": "upstairs",
+      "available": false,
+      "floorLabel": "Upstairs • 2nd Floor",
+      "perk": "3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry"
+    },
+    {
+      "id": "Unit 6",
+      "floor": "upstairs",
+      "available": true,
+      "floorLabel": "Upstairs • 2nd Floor",
+      "perk": "3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry"
+    },
+    {
+      "id": "Unit 7",
+      "floor": "upstairs",
+      "available": false,
+      "floorLabel": "Upstairs • 2nd Floor",
+      "perk": "3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry"
+    },
+    {
+      "id": "Unit 8",
+      "floor": "upstairs",
+      "available": true,
+      "floorLabel": "Upstairs • 2nd Floor",
+      "perk": "3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry"
+    },
+    {
+      "id": "Unit 1",
+      "floor": "downstairs",
+      "available": false,
+      "floorLabel": "Downstairs • 1st Floor",
+      "perk": "3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry"
+    },
+    {
+      "id": "Unit 2",
+      "floor": "downstairs",
+      "available": true,
+      "floorLabel": "Downstairs • 1st Floor",
+      "perk": "3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry"
+    },
+    {
+      "id": "Unit 3",
+      "floor": "downstairs",
+      "available": false,
+      "floorLabel": "Downstairs • 1st Floor",
+      "perk": "3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry"
+    },
+    {
+      "id": "Unit 4",
+      "floor": "downstairs",
+      "available": true,
+      "floorLabel": "Downstairs • 1st Floor",
+      "perk": "3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry"
+    }
+  ],
+  "applications": [],
+  "adminCredential": null
+}

@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loft22 Apartments | Brand-New 3-Bedroom Apartments | 13400 N 22nd St, Phoenix, AZ</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET (Zero external CSS/font/icon dependencies)
+    ========================================================================== */
+    :root {
+      --bg-sand: #FAF8F5;
+      --bg-sand-alt: #F2EDE6;
+      --surface-white: #FFFFFF;
+      --ink-dark: #1E242B;
+      --ink-muted: #5A6573;
+      --accent-terracotta: #C26D4A;
+      --accent-terracotta-hover: #A95938;
+      --accent-terracotta-soft: #F9EFEA;
+      --badge-sage: #2E6F5E;
+      --badge-sage-soft: #E9F3F0;
+      --border-subtle: #E5DFD6;
+      --shadow-sm: 0 2px 8px rgba(30, 36, 43, 0.05);
+      --shadow-md: 0 10px 28px rgba(30, 36, 43, 0.08);
+      --shadow-lg: 0 18px 42px rgba(30, 36, 43, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-sand);
+      color: var(--ink-dark);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-sand);
+      color: var(--ink-dark);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       STICKY TOP HEADER
+    ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--ink-dark);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-terracotta);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-terracotta);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(194, 109, 74, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-terracotta-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-white);
+      color: var(--ink-dark);
+      border-color: var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-terracotta);
+      color: var(--accent-terracotta);
+    }
+
+    .btn-dark {
+      background-color: var(--ink-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover {
+      background-color: #2E3640;
+    }
+
+    /* ==========================================================================
+       HERO BANNER
+    ========================================================================== */
+    .hero {
+      padding: 48px 0 56px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-sand) 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .pill-sage {
+      background-color: var(--badge-sage-soft);
+      color: var(--badge-sage);
+    }
+
+    .pill-terracotta {
+      background-color: var(--accent-terracotta-soft);
+      color: var(--accent-terracotta);
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--badge-sage);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--ink-dark);
+      margin-bottom: 14px;
+    }
+
+    .hero-price-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-price {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent-terracotta);
+    }
+
+    .hero-specs {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .hero-desc {
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero-address {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    /* Hero Showcase Card */
+    .hero-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      background: #EAE3D9;
+      overflow: hidden;
+    }
+
+    .hero-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero-card-caption {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-white);
+    }
+
+    .hero-card-caption strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+    }
+
+    .hero-card-caption span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       SECTIONS SHARED
+    ========================================================================== */
+    .section {
+      padding: 60px 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-sand-alt);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-terracotta);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+
+    /* ==========================================================================
+       8-DOOR AVAILABILITY & FLOOR PLAN SELECTOR
+    ========================================================================== */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-white);
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-terracotta);
+      color: var(--ink-dark);
+    }
+
+    .tab-btn.active {
+      background: var(--ink-dark);
+      color: #FFFFFF;
+      border-color: var(--ink-dark);
+    }
+
+    .floor-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      margin-bottom: 20px;
+    }
+
+    .floor-banner strong {
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+    }
+
+    .floor-banner span {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .doors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .door-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .door-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-terracotta);
+    }
+
+    .door-card.selected-door {
+      border: 2px solid var(--accent-terracotta);
+      box-shadow: 0 8px 24px rgba(194, 109, 74, 0.16);
+    }
+
+    .door-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .door-number {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .door-floor-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-sand-alt);
+      color: var(--ink-dark);
+    }
+
+    .door-specs {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .door-perk {
+      font-size: 0.82rem;
+      color: var(--ink-dark);
+      background: var(--bg-sand);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .door-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+    }
+
+    .door-price {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--ink-dark);
+    }
+
+    .door-status {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--badge-sage);
+      background: var(--badge-sage-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .door-status-unavailable {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--bg-sand-alt);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .door-card.unavailable-door {
+      opacity: 0.72;
+      background: #F6F3EE;
+    }
+
+    .door-card.unavailable-door:hover {
+      transform: none;
+      box-shadow: var(--shadow-sm);
+      border-color: var(--border-subtle);
+    }
+
+    .door-apply-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--accent-terracotta);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .door-apply-btn:hover {
+      background: var(--accent-terracotta-hover);
+    }
+
+    .door-apply-btn:disabled {
+      background: #D5CEC4;
+      color: #6B737E;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       VIDEO TOUR & 5-ROOM INTERIOR GALLERY
+    ========================================================================== */
+    .video-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 42px;
+    }
+
+    .video-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #14181D;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .video-frame-wrap.portrait-mode {
+      aspect-ratio: 9 / 16;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .video-frame-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      transform-origin: 0 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .photo-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .photo-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #EAE3D9;
+      overflow: hidden;
+    }
+
+    .photo-media svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .photo-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    .photo-room-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      background: rgba(30, 36, 43, 0.82);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .photo-info {
+      padding: 16px 18px;
+    }
+
+    .photo-info h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+    }
+
+    .photo-info p {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       APARTMENT FEATURES & NORTH PHOENIX NEIGHBORHOOD
+    ========================================================================== */
+    .features-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .feature-item {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--badge-sage-soft);
+      color: var(--badge-sage);
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .feature-item strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--ink-dark);
+      margin-bottom: 2px;
+    }
+
+    .feature-item span {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+
+    .nearby-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .nearby-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .nearby-card p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .nearby-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nearby-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      background: var(--bg-sand);
+      border-radius: var(--radius-sm);
+    }
+
+    .nearby-pin {
+      color: var(--accent-terracotta);
+      font-weight: 800;
+    }
+
+    .map-embed-wrap {
+      margin-top: 16px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-sand);
+      aspect-ratio: 16 / 10;
+    }
+
+    .map-embed-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .map-actions {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       NATIVE APPLICATION FORM (Sends to loft22apartments@gmail.com)
+    ========================================================================== */
+    .apply-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .active-door-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--accent-terracotta-soft);
+      border: 1.5px solid var(--accent-terracotta);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      margin-bottom: 22px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .active-door-banner.flash {
+      transform: scale(1.015);
+      box-shadow: 0 8px 24px rgba(194, 109, 74, 0.25);
+    }
+
+    .active-door-banner strong {
+      color: var(--ink-dark);
+      font-size: 1rem;
+    }
+
+    .form-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .quick-pills-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .quick-pills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .unit-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-sand);
+      color: var(--ink-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .unit-pill:hover {
+      border-color: var(--accent-terracotta);
+    }
+
+    .unit-pill.active {
+      background: var(--accent-terracotta);
+      color: #FFFFFF;
+      border-color: var(--accent-terracotta);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-sand);
+      color: var(--ink-dark);
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-terracotta);
+      background: #FFFFFF;
+    }
+
+    .form-submit-row {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .form-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Confirmation Panel */
+    .confirmation-panel {
+      display: none;
+      background: var(--surface-white);
+      border: 2px solid var(--badge-sage);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .confirmation-panel.visible {
+      display: block;
+    }
+
+    .confirm-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--badge-sage-soft);
+      color: var(--badge-sage);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .confirm-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .confirm-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--badge-sage);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .summary-box {
+      background: var(--bg-sand);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.83rem;
+      white-space: pre-wrap;
+      color: var(--ink-dark);
+      margin: 16px 0 20px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       FOOTER
+    ========================================================================== */
+    .site-footer {
+      background: var(--ink-dark);
+      color: #E5DFD6;
+      padding: 40px 0;
+      margin-top: 20px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-top h3 {
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .footer-top p {
+      font-size: 0.85rem;
+      color: #B4BCC6;
+    }
+
+    /* ==========================================================================
+       LIGHTBOX MODAL
+    ========================================================================== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(18, 22, 27, 0.9);
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 880px;
+      width: 100%;
+      background: var(--surface-white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .lightbox-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #EAE3D9;
+    }
+
+    .lightbox-media svg,
+    .lightbox-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-media img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .lightbox-footer {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+    ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .doors-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .features-layout {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .doors-grid,
+      .gallery-grid,
+      .features-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. STICKY TOP HEADER
+  ========================================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <span class="brand-title">Loft22 &bull; 13400 N 22nd St, Phoenix</span>
+        <span class="brand-sub">Brand-New 3 Bed, 2 Bath Apartments &bull; $1,995/mo + fees</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#availability">Availability (4 Open)</a>
+        <a href="#tour">Tour &amp; Photos</a>
+        <a href="#features">Features</a>
+        <a href="#apply">Apply Now</a>
+      </nav>
+
+      <a href="#apply" class="btn btn-primary">Apply Now</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. HERO BANNER
+  ========================================================================= -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge-row">
+          <span class="pill-badge pill-sage"><span class="dot-live"></span> Move-In Ready &bull; 4 Doors Available</span>
+          <span class="pill-badge pill-terracotta">New Construction</span>
+        </div>
+
+        <h1>Brand-New 3-Bedroom Apartments in North Phoenix</h1>
+
+        <div class="hero-price-bar" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px;">
+            <span class="hero-price">$1,995 / month <span style="font-size: 0.9rem; font-weight: 700; color: var(--ink-muted);">+ fees</span></span>
+            <span class="hero-specs">&bull; 3 Bed, 2 Bath &bull; ~950 Sq. Ft. &bull; Move-In Ready</span>
+          </div>
+          <span style="font-size: 0.78rem; color: var(--ink-muted); line-height: 1.4;">
+            *Base rent is $1,995/mo. Monthly admin, trash, and landscaping fees ($105/mo combined) bring the total monthly payment to $2,100/mo.
+          </span>
+        </div>
+
+        <p class="hero-desc">
+          Step into one of our brand-new 3-bedroom, 2-full-bathroom apartments (1 primary bedroom + 2 full secondary bedrooms, all with sliding closet doors), where modern design and everyday comfort come together. Enjoy an airy open-concept layout, luxury vinyl plank flooring throughout, stainless steel appliances, and your own in-unit stacking washer and dryer.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#availability" class="btn btn-primary">View Available Doors</a>
+          <a href="#tour" class="btn btn-secondary">Watch Video Tour</a>
+        </div>
+
+        <div class="hero-address">
+          <span>&#9679;</span>
+          <span>13400 N 22nd St, Phoenix, Arizona &bull; 8-Unit Boutique Community (4 Upstairs + 4 Downstairs)</span>
+        </div>
+      </div>
+
+      <!-- Featured Living & Kitchen Showcase Card -->
+      <div class="hero-card">
+        <div class="hero-visual">
+          <img
+            id="hero-featured-img"
+            src="https://lh3.googleusercontent.com/d/1AnhBMMpKdtfGlPqG64Y04X4I5WQBCUiX=w1600"
+            data-fallback="https://drive.google.com/thumbnail?id=1AnhBMMpKdtfGlPqG64Y04X4I5WQBCUiX&sz=w1600"
+            alt="Open-Concept Kitchen and Living Area"
+            onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src = this.dataset.fallback;}else{this.style.display='none';}"
+          />
+          <!-- Clean Desert-Modern Architectural SVG Illustration (Fallback) -->
+          <svg viewBox="0 0 800 550" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Open-Concept Living Room and Kitchen">
+            <defs>
+              <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F7F4EF"/>
+                <stop offset="100%" stop-color="#EAE3D8"/>
+              </linearGradient>
+              <linearGradient id="floorGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#C8B9A6"/>
+                <stop offset="100%" stop-color="#B09E88"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="380" fill="url(#wallGrad)"/>
+            <polygon points="0,380 800,380 800,550 0,550" fill="url(#floorGrad)"/>
+            <!-- Kitchen Cabinetry & Stainless Fridge -->
+            <rect x="440" y="130" width="290" height="250" fill="#FFFFFF" stroke="#DCD4C8" stroke-width="2"/>
+            <rect x="455" y="150" width="75" height="190" rx="4" fill="#9AA4AE"/>
+            <line x1="492" y1="150" x2="492" y2="340" stroke="#76808A" stroke-width="2"/>
+            <rect x="545" y="150" width="170" height="75" rx="3" fill="#F3EFE9" stroke="#DCD4C8"/>
+            <rect x="545" y="265" width="170" height="115" fill="#F3EFE9" stroke="#DCD4C8"/>
+            <rect x="540" y="258" width="180" height="10" fill="#D5CEC4"/>
+            <!-- Sunlit Window -->
+            <rect x="85" y="115" width="180" height="150" rx="4" fill="#DCEAF2" stroke="#FFFFFF" stroke-width="8"/>
+            <line x1="175" y1="115" x2="175" y2="265" stroke="#FFFFFF" stroke-width="6"/>
+            <circle cx="220" cy="155" r="22" fill="#F6D58E" opacity="0.8"/>
+            <!-- Modern Sofa & Rug -->
+            <ellipse cx="330" cy="455" rx="230" ry="48" fill="#E6DFD5"/>
+            <rect x="150" y="330" width="260" height="75" rx="14" fill="#FFFFFF" stroke="#D5CEC4" stroke-width="2"/>
+            <rect x="165" y="305" width="230" height="42" rx="10" fill="#F5F1EB" stroke="#D5CEC4" stroke-width="2"/>
+            <rect x="245" y="425" width="140" height="24" rx="6" fill="#C26D4A"/>
+            <!-- Olive Tree Accent -->
+            <rect x="65" y="335" width="34" height="45" rx="6" fill="#C26D4A"/>
+            <circle cx="82" cy="295" r="36" fill="#5D8778" opacity="0.88"/>
+          </svg>
+        </div>
+        <div class="hero-card-caption">
+          <div>
+            <strong>Open-Concept Kitchen &amp; Living</strong>
+            <span>Crisp white cabinetry &bull; Stainless double-door fridge &bull; ~950 sq. ft.</span>
+          </div>
+          <a href="#tour" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.82rem;">5 Room Photos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. INTERACTIVE 8-DOOR AVAILABILITY & FLOOR PLAN SELECTOR
+  ========================================================================= -->
+  <section id="availability" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">8-Door Community &bull; 4 Currently Available</span>
+        <h2 class="section-title">Choose Your Door</h2>
+        <p class="section-subtitle">
+          Explore all 8 residences across our upstairs (Units 5&ndash;8) and downstairs (Units 1&ndash;4) levels. Units 2, 4, 6, and 8 are currently available&mdash;click any open door to pre-fill your rental application automatically.
+        </p>
+      </div>
+
+      <!-- Floor Filter Tabs -->
+      <div class="filter-tabs" role="tablist" aria-label="Filter Apartments by Floor">
+        <button type="button" class="tab-btn active" data-floor-filter="all" onclick="filterDoors('all', this)">All 8 Doors (4 Open)</button>
+        <button type="button" class="tab-btn" data-floor-filter="upstairs" onclick="filterDoors('upstairs', this)">Upstairs (Units 5&ndash;8)</button>
+        <button type="button" class="tab-btn" data-floor-filter="downstairs" onclick="filterDoors('downstairs', this)">Downstairs (Units 1&ndash;4)</button>
+      </div>
+
+      <!-- Floor Highlights Strip -->
+      <div class="floor-banner" id="floor-info-banner">
+        <strong>All 8 Doors &bull; Identical 3 Full Bedrooms (Sliding Closets) / 2 Full Baths (~950 Sq. Ft.)</strong>
+        <span>$1,995/mo base rent + $105/mo admin, trash &amp; landscaping fees ($2,100/mo total)</span>
+      </div>
+
+      <!-- 8 Door Cards Grid -->
+      <div class="doors-grid" id="doors-grid">
+        <!-- Rendered by vanilla JS for clean state sync -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. VIDEO TOUR & 5-ROOM INTERIOR PHOTO GALLERY
+  ========================================================================= -->
+  <section id="tour" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Virtual Walkthrough &amp; Gallery</span>
+        <h2 class="section-title">Video Tour &amp; 5-Room Interior Showcase</h2>
+        <p class="section-subtitle">
+          Walk through the open floor plan in our quick video tour or explore each room below. Click any photo card to expand full-screen.
+        </p>
+      </div>
+
+      <!-- Embedded Google Drive Quick Video Tour -->
+      <div class="video-card">
+        <div class="video-header">
+          <div>
+            <strong style="font-size: 1.05rem; display: block;">Quick Video Walkthrough &mdash; 13400 N 22nd St</strong>
+            <span style="font-size: 0.85rem; color: var(--ink-muted);">Full interior look at the open kitchen, living room, bedrooms, and modern bath</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <button type="button" id="video-aspect-btn" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.82rem;" onclick="toggleVideoAspect()">
+              Switch to Tall / Phone View
+            </button>
+            <a href="https://drive.google.com/file/d/16AVUN54PXcpdxJOH7hq6v-yo2tL9zfma/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.82rem;">
+              Open Full Screen &#8599;
+            </a>
+          </div>
+        </div>
+        <div class="video-frame-wrap" id="video-frame-wrap">
+          <iframe
+            id="walkthrough-iframe"
+            src="https://drive.google.com/file/d/16AVUN54PXcpdxJOH7hq6v-yo2tL9zfma/preview"
+            title="Loft22 Apartments 3-Bedroom Video Walkthrough"
+            allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Room Filter Tabs -->
+      <div class="filter-tabs" role="tablist" aria-label="Filter Photos by Room">
+        <button type="button" class="tab-btn active" onclick="filterGallery('all', this)">All 5 Photos</button>
+        <button type="button" class="tab-btn" onclick="filterGallery('living', this)">Kitchen &amp; Living</button>
+        <button type="button" class="tab-btn" onclick="filterGallery('bedrooms', this)">Bedrooms</button>
+        <button type="button" class="tab-btn" onclick="filterGallery('bathroom', this)">Bathroom</button>
+      </div>
+
+      <!-- 5-Room Interior Photo Grid -->
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Rendered by vanilla JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. APARTMENT FEATURES & NORTH PHOENIX NEIGHBORHOOD
+  ========================================================================= -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Modern Comforts &amp; Location</span>
+        <h2 class="section-title">Apartment Features &amp; North Phoenix Lifestyle</h2>
+        <p class="section-subtitle">
+          Enjoy the spacious open-concept layout perfect for relaxing or entertaining. With brand-new finishes and a convenient North Phoenix location, this is a place you&rsquo;ll be proud to call home.
+        </p>
+      </div>
+
+      <div class="features-layout">
+        <!-- Features Grid -->
+        <div class="features-grid">
+          <div class="feature-item">
+            <span class="feature-check">&#10003;</span>
+            <div>
+              <strong>3 Full Bedrooms &amp; 2 Full Bathrooms</strong>
+              <span>~950 sq. ft. featuring a primary suite plus 2 full secondary bedrooms&mdash;all 3 equipped with sliding closet doors&mdash;and 2 full bathrooms.</span>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <span class="feature-check">&#10003;</span>
+            <div>
+              <strong>Luxury Vinyl Plank Flooring</strong>
+              <span>Durable, stylish wood-look LVP flooring throughout the entire home.</span>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <span class="feature-check">&#10003;</span>
+            <div>
+              <strong>In-Unit Stacking Washer &amp; Dryer</strong>
+              <span>Every unit comes with its own private stacking washer and dryer right inside your apartment.</span>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <span class="feature-check">&#10003;</span>
+            <div>
+              <strong>On-Site Resident Parking</strong>
+              <span>Open, unassigned resident parking available right on the property.</span>
+            </div>
+          </div>
+
+          <div class="feature-item" style="grid-column: 1 / -1;">
+            <span class="feature-check">&#10003;</span>
+            <div>
+              <strong>No-Pet Community</strong>
+              <span>To maintain brand-new interior finishes and allergy-friendly homes, pets are not permitted.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nearby North Phoenix Landmarks -->
+        <aside class="nearby-card">
+          <h3>Minutes From North Phoenix Favorites</h3>
+          <p>13400 N 22nd St puts shopping, dining, hiking preserves, and top schools right around the corner:</p>
+          <ul class="nearby-list">
+            <li><span class="nearby-pin">&#9670;</span> The Shops at Norterra</li>
+            <li><span class="nearby-pin">&#9670;</span> Desert Ridge Marketplace</li>
+            <li><span class="nearby-pin">&#9670;</span> North Mountain Park</li>
+            <li><span class="nearby-pin">&#9670;</span> Lookout Mountain Preserve</li>
+            <li><span class="nearby-pin">&#9670;</span> Highly Rated Local Schools</li>
+          </ul>
+          <div class="map-embed-wrap">
+            <iframe
+              src="https://maps.google.com/maps?q=13400%20N%2022nd%20St,%20Phoenix,%20AZ%2085022&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              title="Map showing 13400 N 22nd St, Phoenix, Arizona"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <div class="map-actions">
+            <span style="font-size: 0.8rem; color: var(--ink-muted); font-weight: 600;">13400 N 22nd St, Phoenix, AZ</span>
+            <a href="https://maps.google.com/?q=13400+N+22nd+St,+Phoenix,+AZ+85022" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 7px 12px; font-size: 0.8rem;">
+              Open in Google Maps &#8599;
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. NATIVE RENTAL APPLICATION FORM (Sends Directly to loft22apartments@gmail.com)
+  ========================================================================= -->
+  <section id="apply" class="section section-alt">
+    <div class="container apply-wrapper">
+      <div class="section-header" style="margin-bottom: 24px;">
+        <span class="section-eyebrow">Direct Leasing Application</span>
+        <h2 class="section-title">Apply Now</h2>
+        <p class="section-subtitle">
+          Complete the short application below. Your application sends directly to <strong>loft22apartments@gmail.com</strong>, and we&rsquo;ll review it and get back to you within <strong>1&ndash;2 business days</strong>. <em>Please note: All occupants aged 18 and older must be listed and included on the lease.</em>
+        </p>
+      </div>
+
+      <!-- Live Selected Door Banner -->
+      <div class="active-door-banner" id="active-door-banner">
+        <div>
+          <span style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: var(--accent-terracotta); display: block;">Selected Residence</span>
+          <strong id="banner-unit-text">Applying for: Unit 2 (Downstairs &bull; $1,995/mo + fees)</strong>
+        </div>
+        <span class="pill-badge pill-sage">1&ndash;2 Business Day Review</span>
+      </div>
+
+      <!-- Native Application Form Card -->
+      <div class="form-card" id="application-form-card">
+        <span class="quick-pills-label">Quick-Pick an Available Door:</span>
+        <div class="quick-pills-grid" id="quick-pills-grid">
+          <!-- Rendered by vanilla JS -->
+        </div>
+
+        <form
+          id="rental-app-form"
+          onsubmit="handleRentalApplicationSubmit(event)"
+        >
+
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="unit-select">Preferred Available Apartment Door *</label>
+              <select id="unit-select" name="Selected_Unit" class="form-control" onchange="selectUnit(this.value, false)" required>
+                <option value="Unit 2">Unit 2 &mdash; Downstairs (1st Floor &bull; $1,995/mo + fees)</option>
+                <option value="Unit 4">Unit 4 &mdash; Downstairs (1st Floor &bull; $1,995/mo + fees)</option>
+                <option value="Unit 6">Unit 6 &mdash; Upstairs (2nd Floor &bull; $1,995/mo + fees)</option>
+                <option value="Unit 8">Unit 8 &mdash; Upstairs (2nd Floor &bull; $1,995/mo + fees)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="full-name">Primary Applicant Full Legal Name *</label>
+              <input type="text" id="full-name" name="Primary_Applicant_Name" class="form-control" placeholder="Jane Doe" required />
+            </div>
+
+            <div class="form-group">
+              <label for="applicant-age">Primary Applicant Age *</label>
+              <input type="number" id="applicant-age" name="Primary_Applicant_Age" class="form-control" min="18" max="120" placeholder="e.g., 29" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="Email_Address" class="form-control" placeholder="jane@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="Phone_Number" class="form-control" placeholder="(602) 555-0199" required />
+            </div>
+
+            <div class="form-group">
+              <label for="move-in">Desired Move-In Date *</label>
+              <input type="date" id="move-in" name="Desired_Move_In_Date" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+              <label for="occupants">Total Number of Occupants *</label>
+              <select id="occupants" name="Number_of_Occupants" class="form-control" required>
+                <option value="1 Occupant">1 Occupant</option>
+                <option value="2 Occupants" selected>2 Occupants</option>
+                <option value="3 Occupants">3 Occupants</option>
+                <option value="4 Occupants">4 Occupants</option>
+                <option value="5+ Occupants">5+ Occupants</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="co-applicants">Names &amp; Ages of All Other Occupants (Required &mdash; Anyone 18+ Must Be on Lease) *</label>
+              <textarea id="co-applicants" name="All_Occupants_Names_And_Ages" rows="2" class="form-control" placeholder="List every additional occupant's full name and age (e.g., John Doe - Age 31, Emma Doe - Age 7). Write 'None' if applying solo." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="income">Combined Monthly Household Income *</label>
+              <input type="text" id="income" name="Monthly_Household_Income" class="form-control" placeholder="e.g., $6,800 / month" required />
+            </div>
+
+            <div class="form-group">
+              <label for="employer">Current Employer / Occupation *</label>
+              <input type="text" id="employer" name="Employer_Occupation" class="form-control" placeholder="e.g., HonorHealth / RN" required />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="notes">Additional Notes or Questions</label>
+              <textarea id="notes" name="Additional_Notes" rows="3" class="form-control" placeholder="Preferred tour times, questions about the $1,995 base rent + $105 monthly fees ($2,100 total), or lease term preferences..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-submit-row">
+            <span class="form-note">Sent directly to <strong>loft22apartments@gmail.com</strong> &bull; No pets permitted &bull; All 18+ adults on lease.</span>
+            <button type="submit" id="submit-app-btn" class="btn btn-primary" style="padding: 13px 26px; font-size: 0.95rem;">
+              Submit Application to loft22apartments@gmail.com
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Post-Submission Confirmation Card -->
+      <div class="confirmation-panel" id="confirmation-panel">
+        <span class="confirm-status-pill">&#10003; Submitted &bull; No Further Action Needed</span>
+        <div class="confirm-header">
+          <div class="confirm-icon">&#10003;</div>
+          <div>
+            <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--ink-dark);" id="confirm-title">Application Received!</h3>
+            <p style="font-size: 0.92rem; color: var(--ink-muted); margin-top: 4px;" id="confirm-subtitle">
+              Your application has been automatically sent to <strong>loft22apartments@gmail.com</strong>. You do <strong>not</strong> need to email it separately&mdash;our leasing team will review it and reach out within <strong>1&ndash;2 business days</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="summary-box" id="application-summary-box"></div>
+
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-secondary" onclick="copyApplicationSummary()">
+            <span id="copy-summary-label">Copy Copy for Your Records</span>
+          </button>
+          <a id="gmail-web-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=loft22apartments@gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="font-size: 0.82rem; color: var(--ink-muted);">
+            Optional: Open Copy in Gmail &#8599;
+          </a>
+          <button type="button" class="btn btn-dark" onclick="resetApplicationForm()" style="margin-left: auto;">
+            Submit Another Application
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER
+  ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <h3>Loft22 Apartments &bull; 13400 N 22nd St, Phoenix, AZ</h3>
+          <p>$1,995 / month + $105/mo admin, trash &amp; landscaping fees ($2,100/mo total) &bull; ~950 Sq. Ft. &bull; Direct Leasing: loft22apartments@gmail.com &bull; loft22apartments.com</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       FULL-SCREEN PHOTO LIGHTBOX MODAL
+  ========================================================================= -->
+  <div class="lightbox" id="photo-lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <div class="lightbox-media" id="lightbox-media"></div>
+      <div class="lightbox-footer">
+        <div>
+          <strong id="lightbox-title" style="display:block; font-size: 1rem;"></strong>
+          <span id="lightbox-desc" style="font-size: 0.85rem; color: var(--ink-muted);"></span>
+        </div>
+        <button type="button" class="btn btn-dark" onclick="closeLightbox()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT (Zero external dependencies)
+  ========================================================================= -->
+  <script>
+    /* 1. 8-Door Inventory (Units 1, 3, 5, 7 Unavailable; Units 2, 4, 6, 8 Available) */
+    const DOORS = [
+      { id: 'Unit 5', floor: 'upstairs', available: false, floorLabel: 'Upstairs • 2nd Floor', perk: '3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry' },
+      { id: 'Unit 6', floor: 'upstairs', available: true, floorLabel: 'Upstairs • 2nd Floor', perk: '3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry' },
+      { id: 'Unit 7', floor: 'upstairs', available: false, floorLabel: 'Upstairs • 2nd Floor', perk: '3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry' },
+      { id: 'Unit 8', floor: 'upstairs', available: true, floorLabel: 'Upstairs • 2nd Floor', perk: '3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry' },
+      { id: 'Unit 1', floor: 'downstairs', available: false, floorLabel: 'Downstairs • 1st Floor', perk: '3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry' },
+      { id: 'Unit 2', floor: 'downstairs', available: true, floorLabel: 'Downstairs • 1st Floor', perk: '3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry' },
+      { id: 'Unit 3', floor: 'downstairs', available: false, floorLabel: 'Downstairs • 1st Floor', perk: '3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry' },
+      { id: 'Unit 4', floor: 'downstairs', available: true, floorLabel: 'Downstairs • 1st Floor', perk: '3 Full Bedrooms (Sliding Closets) • 2 Full Baths • Stacking Laundry' }
+    ];
+
+    /* 2. 5-Room Interior Gallery Data + Hard-Coded Google Drive Photos & Fallbacks */
+    const ROOM_PHOTOS = [
+      {
+        id: 'room-0',
+        fileId: '1AnhBMMpKdtfGlPqG64Y04X4I5WQBCUiX',
+        category: 'living',
+        badge: 'Kitchen & Living',
+        title: 'Open-Concept Kitchen & Living',
+        desc: 'Crisp white upper and lower cabinetry with under-cabinet lighting, stainless steel double-door refrigerator and dishwasher, single-basin kitchen sink with gooseneck faucet, dining nook, and seamless flow into the living area with light wood-look luxury vinyl plank flooring and recessed ceiling lights.',
+        imgUrl: 'https://lh3.googleusercontent.com/d/1AnhBMMpKdtfGlPqG64Y04X4I5WQBCUiX=w1600',
+        fallbackUrl: 'https://drive.google.com/thumbnail?id=1AnhBMMpKdtfGlPqG64Y04X4I5WQBCUiX&sz=w1600',
+        svg: `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="340" fill="#F4F0E8"/><polygon points="0,340 800,340 800,500 0,500" fill="#C4B49F"/><rect x="450" y="110" width="280" height="230" fill="#FFFFFF" stroke="#D8D0C4"/><rect x="465" y="130" width="72" height="175" rx="4" fill="#9AA4AE"/><rect x="550" y="130" width="165" height="68" fill="#F4F0E8" stroke="#D8D0C4"/><rect x="550" y="235" width="165" height="105" fill="#F4F0E8" stroke="#D8D0C4"/><ellipse cx="280" cy="410" rx="190" ry="42" fill="#E6DFD5"/><rect x="130" y="295" width="240" height="72" rx="12" fill="#FFFFFF" stroke="#D5CEC4"/><rect x="210" y="385" width="120" height="22" rx="6" fill="#C26D4A"/></svg>`
+      },
+      {
+        id: 'room-1',
+        fileId: '1xaDNpTFX7nP4-x8sgLXrlGiPHRPn3VQT',
+        category: 'living',
+        badge: 'Kitchen & Living',
+        title: 'Sunlit Living Room & Mountain Views',
+        desc: 'Spacious living area featuring a large window framing North Phoenix palm trees and mountain views, warm neutral walls, light wood-look luxury vinyl plank flooring, and direct entry access.',
+        imgUrl: 'https://lh3.googleusercontent.com/d/1xaDNpTFX7nP4-x8sgLXrlGiPHRPn3VQT=w1600',
+        fallbackUrl: 'https://drive.google.com/thumbnail?id=1xaDNpTFX7nP4-x8sgLXrlGiPHRPn3VQT&sz=w1600',
+        svg: `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="345" fill="#EFECE6"/><polygon points="0,345 800,345 800,500 0,500" fill="#BFAEA0"/><rect x="490" y="95" width="190" height="155" rx="4" fill="#D8E8F2" stroke="#FFFFFF" stroke-width="8"/><polygon points="498,242 545,180 595,220 635,175 672,242" fill="#9EB4C2"/><rect x="110" y="235" width="210" height="22" rx="4" fill="#6E4E3A"/><rect x="145" y="155" width="140" height="76" rx="4" fill="#1E242B"/><rect x="330" y="280" width="270" height="80" rx="14" fill="#FAF8F5" stroke="#D5CEC4"/></svg>`
+      },
+      {
+        id: 'room-2',
+        fileId: '1ga2NmupRMmJ0-U2Y1aMR-ibd1sj-U6NP',
+        category: 'bedrooms',
+        badge: 'Primary Bedroom',
+        title: 'Primary Bedroom Suite',
+        desc: 'Bright primary bedroom featuring a wide sliding-door closet with built-in shelving and hanging storage, central ceiling air vent, warm neutral paint, and continuous wood-look luxury vinyl plank flooring.',
+        imgUrl: 'https://lh3.googleusercontent.com/d/1ga2NmupRMmJ0-U2Y1aMR-ibd1sj-U6NP=w1600',
+        fallbackUrl: 'https://drive.google.com/thumbnail?id=1ga2NmupRMmJ0-U2Y1aMR-ibd1sj-U6NP&sz=w1600',
+        svg: `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="345" fill="#F2EDE6"/><polygon points="0,345 800,345 800,500 0,500" fill="#C3B39E"/><rect x="90" y="95" width="125" height="250" fill="#FAF8F5" stroke="#D6CEC2"/><rect x="290" y="135" width="170" height="190" fill="#FFFFFF" stroke="#D6CEC2"/><line x1="375" y1="135" x2="375" y2="325" stroke="#D6CEC2" stroke-width="2"/><rect x="440" y="230" width="240" height="125" rx="10" fill="#C6A98B"/><rect x="430" y="285" width="260" height="90" rx="10" fill="#FFFFFF" stroke="#D6CEC2"/><rect x="430" y="325" width="260" height="50" rx="8" fill="#E9E2D7"/></svg>`
+      },
+      {
+        id: 'room-3',
+        fileId: '1w2kaNBTmklmmF15C266tAvDpulAEy0vz',
+        category: 'bedrooms',
+        badge: 'Secondary Bedrooms (2)',
+        title: 'Two Full Secondary Bedrooms',
+        desc: 'In addition to the primary suite, each home includes two full-size secondary bedrooms—both equipped with their own sliding closet doors—plus large picture windows letting in natural Arizona sunlight and continuous luxury vinyl plank flooring.',
+        imgUrl: 'https://lh3.googleusercontent.com/d/1w2kaNBTmklmmF15C266tAvDpulAEy0vz=w1600',
+        fallbackUrl: 'https://drive.google.com/thumbnail?id=1w2kaNBTmklmmF15C266tAvDpulAEy0vz&sz=w1600',
+        svg: `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="345" fill="#F4EFE8"/><polygon points="0,345 800,345 800,500 0,500" fill="#BEAE9A"/><rect x="480" y="95" width="185" height="160" rx="4" fill="#DCEAF2" stroke="#FFFFFF" stroke-width="8"/><rect x="190" y="220" width="240" height="130" rx="12" fill="#E4DDD3"/><rect x="180" y="280" width="260" height="95" rx="10" fill="#FFFFFF" stroke="#D6CEC2"/><rect x="180" y="322" width="260" height="53" rx="8" fill="#DFD6C9"/></svg>`
+      },
+      {
+        id: 'room-4',
+        fileId: '1kP40TJHymPAT75YoMEqVkut8GBmts7SD',
+        category: 'bathroom',
+        badge: '2 Full Bathrooms',
+        title: 'Two Modern Full Bathrooms',
+        desc: 'Each unit features two full bathrooms with glass-enclosed walk-in showers, built-in illuminated niche shelving, white shaker vanities with quartz countertops, oval mirrors paired with vertical warm-glow sconce lighting, and wood-look luxury vinyl plank flooring.',
+        imgUrl: 'https://lh3.googleusercontent.com/d/1kP40TJHymPAT75YoMEqVkut8GBmts7SD=w1600',
+        fallbackUrl: 'https://drive.google.com/thumbnail?id=1kP40TJHymPAT75YoMEqVkut8GBmts7SD&sz=w1600',
+        svg: `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="350" fill="#F6F3EE"/><polygon points="0,350 800,350 800,500 0,500" fill="#C2B29D"/><rect x="440" y="95" width="280" height="255" fill="#FFFFFF" stroke="#D8D0C4"/><rect x="545" y="105" width="165" height="235" fill="#E3EEF2" opacity="0.7" stroke="#9AA4AE" stroke-width="3"/><rect x="455" y="235" width="85" height="115" fill="#FFFFFF" stroke="#D8D0C4"/><ellipse cx="498" cy="175" rx="24" ry="36" fill="#DCE6EC" stroke="#C26D4A" stroke-width="3"/></svg>`
+      }
+    ];
+
+    let currentFloorFilter = 'all';
+    let currentRoomFilter = 'all';
+    let selectedDoorId = 'Unit 2';
+    let lastApplicationSummary = '';
+
+    /* Render 8 Doors */
+    function renderDoors() {
+      const grid = document.getElementById('doors-grid');
+      const filtered = DOORS.filter(d => currentFloorFilter === 'all' || d.floor === currentFloorFilter);
+
+      grid.innerHTML = filtered.map(door => {
+        const isSelected = door.available && door.id === selectedDoorId;
+        const cardClasses = [
+          'door-card',
+          isSelected ? 'selected-door' : '',
+          !door.available ? 'unavailable-door' : ''
+        ].filter(Boolean).join(' ');
+
+        const statusBadge = door.available
+          ? '<span class="door-status">Move-In Ready</span>'
+          : '<span class="door-status-unavailable">Unavailable</span>';
+
+        const actionBtn = door.available
+          ? `<button type="button" class="door-apply-btn" onclick="chooseDoorAndApply('${door.id}')">Apply for ${door.id}</button>`
+          : `<button type="button" class="door-apply-btn" disabled>Currently Unavailable</button>`;
+
+        return `
+          <article class="${cardClasses}" data-door="${door.id}">
+            <div>
+              <div class="door-top">
+                <span class="door-number">${door.id}</span>
+                <span class="door-floor-tag">${door.floor === 'upstairs' ? '2nd Floor' : '1st Floor'}</span>
+              </div>
+              <div class="door-specs">3 Full Bed &bull; 2 Full Bath &bull; ~950 sq. ft.</div>
+              <div class="door-perk">${door.perk}</div>
+            </div>
+            <div>
+              <div class="door-price-row">
+                <div>
+                  <span class="door-price">$1,995/mo <span style="font-size:0.76rem; font-weight:600; color:var(--ink-muted);">+ fees</span></span>
+                  <div style="font-size:0.71rem; color:var(--ink-muted);">$2,100/mo w/ admin, trash &amp; landscaping</div>
+                </div>
+                ${statusBadge}
+              </div>
+              ${actionBtn}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterDoors(floor, btnEl) {
+      currentFloorFilter = floor;
+      const parent = btnEl.parentElement;
+      parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      const banner = document.getElementById('floor-info-banner');
+      if (floor === 'upstairs') {
+        banner.innerHTML = '<strong>Upstairs Residences (Units 5&ndash;8) &bull; Units 6 &amp; 8 Available</strong><span>$1,995/mo base rent + $105/mo admin, trash &amp; landscaping fees ($2,100/mo total)</span>';
+      } else if (floor === 'downstairs') {
+        banner.innerHTML = '<strong>Downstairs Residences (Units 1&ndash;4) &bull; Units 2 &amp; 4 Available</strong><span>$1,995/mo base rent + $105/mo admin, trash &amp; landscaping fees ($2,100/mo total)</span>';
+      } else {
+        banner.innerHTML = '<strong>All 8 Doors &bull; Identical 3 Full Bedrooms (Sliding Closets) / 2 Full Baths (~950 Sq. Ft.)</strong><span>$1,995/mo base rent + $105/mo admin, trash &amp; landscaping fees ($2,100/mo total)</span>';
+      }
+      renderDoors();
+    }
+
+    /* Render Quick-Pick Pills in Application Form (Only Available Doors) */
+    function renderQuickPills() {
+      const wrap = document.getElementById('quick-pills-grid');
+      const availableDoors = DOORS.filter(d => d.available);
+      wrap.innerHTML = availableDoors.map(door => `
+        <button type="button"
+          class="unit-pill ${door.id === selectedDoorId ? 'active' : ''}"
+          onclick="selectUnit('${door.id}', true)">
+          ${door.id} (${door.floor === 'upstairs' ? 'Upstairs' : 'Downstairs'})
+        </button>
+      `).join('');
+    }
+
+    /* Select a Unit and Sync UI */
+    function selectUnit(unitId, flashBanner) {
+      const availableDoors = DOORS.filter(d => d.available);
+      const doorObj = availableDoors.find(d => d.id === unitId) || availableDoors[0];
+      selectedDoorId = doorObj.id;
+
+      // Update dropdown
+      const selectEl = document.getElementById('unit-select');
+      if (selectEl) selectEl.value = doorObj.id;
+
+      // Update live banner
+      const bannerText = document.getElementById('banner-unit-text');
+      const floorText = doorObj.floor === 'upstairs' ? 'Upstairs' : 'Downstairs';
+      if (bannerText) {
+        bannerText.textContent = `Applying for: ${doorObj.id} (${floorText} \u2022 $1,995/mo + $105 fees = $2,100/mo)`;
+      }
+
+      if (flashBanner) {
+        const bannerEl = document.getElementById('active-door-banner');
+        bannerEl.classList.remove('flash');
+        void bannerEl.offsetWidth;
+        bannerEl.classList.add('flash');
+      }
+
+      renderDoors();
+      renderQuickPills();
+    }
+
+    function chooseDoorAndApply(unitId) {
+      const targetDoor = DOORS.find(d => d.id === unitId);
+      if (!targetDoor || !targetDoor.available) return;
+
+      // Ensure form is visible if previously submitted
+      document.getElementById('confirmation-panel').classList.remove('visible');
+      document.getElementById('application-form-card').style.display = 'block';
+
+      selectUnit(unitId, true);
+      const applyEl = document.getElementById('apply');
+      if (applyEl) applyEl.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* Render 5-Room Interior Photo Gallery */
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      const filtered = ROOM_PHOTOS.filter(p => currentRoomFilter === 'all' || p.category === currentRoomFilter);
+
+      grid.innerHTML = filtered.map((item) => {
+        const realIndex = ROOM_PHOTOS.findIndex(r => r.id === item.id);
+        const fallbackAttr = item.fallbackUrl ? `data-fallback="${item.fallbackUrl}"` : '';
+        const imgTag = item.imgUrl
+          ? `<img src="${item.imgUrl}" ${fallbackAttr} alt="${item.title}" loading="lazy" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src = this.dataset.fallback;}else{this.style.display='none';}" />`
+          : '';
+        return `
+          <article class="photo-card" onclick="openLightbox(${realIndex})">
+            <div class="photo-media">
+              <span class="photo-room-badge">${item.badge}</span>
+              ${imgTag}
+              ${item.svg}
+            </div>
+            <div class="photo-info">
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterGallery(category, btnEl) {
+      currentRoomFilter = category;
+      const parent = btnEl.parentElement;
+      parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      renderGallery();
+    }
+
+    function openLightbox(index) {
+      const item = ROOM_PHOTOS[index];
+      if (!item) return;
+      const mediaEl = document.getElementById('lightbox-media');
+      const fallbackAttr = item.fallbackUrl ? `data-fallback="${item.fallbackUrl}"` : '';
+      const imgTag = item.imgUrl
+        ? `<img src="${item.imgUrl}" ${fallbackAttr} alt="${item.title}" onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src = this.dataset.fallback;}else{this.style.display='none';}" />`
+        : '';
+      mediaEl.innerHTML = `${item.svg}${imgTag}`;
+      document.getElementById('lightbox-title').textContent = `${item.badge} \u2014 ${item.title}`;
+      document.getElementById('lightbox-desc').textContent = item.desc;
+      document.getElementById('photo-lightbox').classList.add('open');
+    }
+
+    function closeLightbox(event) {
+      if (!event || event.target.id === 'photo-lightbox') {
+        document.getElementById('photo-lightbox').classList.remove('open');
+      }
+    }
+
+    /* Native Application Submission -> loft22apartments@gmail.com */
+    async function handleRentalApplicationSubmit(event) {
+      event.preventDefault();
+
+      const submitBtn = document.getElementById('submit-app-btn');
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting Application...';
+
+      const unitVal = document.getElementById('unit-select').value;
+      const doorObj = DOORS.find(d => d.id === unitVal && d.available) || DOORS.find(d => d.available);
+      const fullName = document.getElementById('full-name').value.trim();
+      const applicantAge = document.getElementById('applicant-age').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const moveIn = document.getElementById('move-in').value;
+      const occupants = document.getElementById('occupants').value;
+      const coApplicants = document.getElementById('co-applicants').value.trim();
+      const income = document.getElementById('income').value.trim();
+      const employer = document.getElementById('employer').value.trim();
+      const notes = document.getElementById('notes').value.trim() || 'None';
+
+      const subject = `Rental Application: ${doorObj.id} (${doorObj.floor === 'upstairs' ? 'Upstairs' : 'Downstairs'}) - ${fullName}`;
+
+      const summary = [
+        `PROPERTY: Loft22 Apartments (loft22apartments.com) — 13400 N 22nd St, Phoenix, AZ`,
+        `MONTHLY RATE: $1,995/mo base rent + $105/mo admin, trash & landscaping fees ($2,100/mo total)`,
+        `SELECTED DOOR: ${doorObj.id} (${doorObj.floorLabel})`,
+        `--------------------------------------------------------`,
+        `Primary Applicant Name: ${fullName} (Age: ${applicantAge})`,
+        `Email Address: ${email}`,
+        `Phone Number: ${phone}`,
+        `Desired Move-In Date: ${moveIn}`,
+        `Total Occupants: ${occupants}`,
+        `All Other Occupants (Names & Ages - 18+ on lease): ${coApplicants}`,
+        `Combined Monthly Income: ${income}`,
+        `Current Employer / Occupation: ${employer}`,
+        `Pets Policy Acknowledged: No Pets Allowed`,
+        `Additional Notes: ${notes}`
+      ].join('\n');
+
+      lastApplicationSummary = summary;
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=loft22apartments@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary)}`;
+
+      document.getElementById('application-summary-box').textContent = summary;
+      document.getElementById('gmail-web-btn').setAttribute('href', gmailUrl);
+
+      let networkReachedServer = false;
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/loft22apartments@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: subject,
+            _template: 'table',
+            _captcha: 'false',
+            Property: 'Loft22 Apartments — 13400 N 22nd St, Phoenix, AZ ($1,995/mo + $105 fees = $2,100/mo)',
+            Selected_Unit: `${doorObj.id} (${doorObj.floorLabel})`,
+            Primary_Applicant_Name: fullName,
+            Primary_Applicant_Age: applicantAge,
+            Email_Address: email,
+            Phone_Number: phone,
+            Desired_Move_In_Date: moveIn,
+            Number_of_Occupants: occupants,
+            All_Occupants_Names_And_Ages: coApplicants,
+            Monthly_Household_Income: income,
+            Employer_Occupation: employer,
+            Additional_Notes: notes
+          })
+        });
+        if (response.ok) {
+          networkReachedServer = true;
+        }
+      } catch (err) {
+        networkReachedServer = false;
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+
+      if (networkReachedServer) {
+        document.getElementById('confirm-title').textContent = `Application Submitted for ${doorObj.id}!`;
+        document.getElementById('confirm-subtitle').innerHTML =
+          `Thank you, <strong>${fullName}</strong>! Your application has already been sent directly to <strong>loft22apartments@gmail.com</strong>&mdash;no email or extra action is needed from you. Our leasing team will review it and reach out within <strong>1&ndash;2 business days</strong>.`;
+      } else {
+        document.getElementById('confirm-title').textContent = `Application Ready for ${doorObj.id}`;
+        document.getElementById('confirm-subtitle').innerHTML =
+          `Your browser blocked automatic background delivery. Please click <strong>Optional: Open Copy in Gmail</strong> below or copy the summary and send it to <strong>loft22apartments@gmail.com</strong>.`;
+      }
+
+      document.getElementById('application-form-card').style.display = 'none';
+      document.getElementById('confirmation-panel').classList.add('visible');
+      document.getElementById('confirmation-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function copyApplicationSummary() {
+      if (!lastApplicationSummary) return;
+      const ta = document.createElement('textarea');
+      ta.value = lastApplicationSummary;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+
+      const lbl = document.getElementById('copy-summary-label');
+      lbl.textContent = 'Copied!';
+      setTimeout(() => { lbl.textContent = 'Copy Copy for Your Records'; }, 2200);
+    }
+
+    function resetApplicationForm() {
+      document.getElementById('rental-app-form').reset();
+      selectUnit(selectedDoorId, false);
+      document.getElementById('confirmation-panel').classList.remove('visible');
+      document.getElementById('application-form-card').style.display = 'block';
+    }
+
+    /* Scale Google Drive /preview iframe so iOS Safari never crops the player controls */
+    function scaleVideoPlayer() {
+      const wrap = document.getElementById('video-frame-wrap');
+      const iframe = document.getElementById('walkthrough-iframe');
+      if (!wrap || !iframe) return;
+
+      const wrapWidth = wrap.clientWidth;
+      const wrapHeight = wrap.clientHeight;
+      if (!wrapWidth || !wrapHeight) return;
+
+      if (wrapWidth < 768) {
+        const virtualWidth = 960;
+        const scale = wrapWidth / virtualWidth;
+        const virtualHeight = wrapHeight / scale;
+        iframe.style.width = virtualWidth + 'px';
+        iframe.style.height = virtualHeight + 'px';
+        iframe.style.transform = `scale(${scale})`;
+      } else {
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        iframe.style.transform = 'none';
+      }
+    }
+
+    function toggleVideoAspect() {
+      const wrap = document.getElementById('video-frame-wrap');
+      const btn = document.getElementById('video-aspect-btn');
+      if (!wrap || !btn) return;
+      const isPortrait = wrap.classList.toggle('portrait-mode');
+      btn.textContent = isPortrait ? 'Switch to Widescreen (16:9)' : 'Switch to Tall / Phone View';
+      setTimeout(scaleVideoPlayer, 30);
+    }
+
+    /* Initialize Page */
+    (function init() {
+      renderDoors();
+      renderQuickPills();
+      renderGallery();
+      selectUnit('Unit 2', false);
+      scaleVideoPlayer();
+      window.addEventListener('resize', scaleVideoPlayer);
+    })();
+  </script>
+</body>
+</html>
