@@ -192,52 +192,52 @@ export function ApplicationSection({
   return (
     <section
       id="apply"
-      className="border-t border-[#E5E2DC] bg-[#F3F1EC] py-16 lg:py-20"
+      className="border-t border-[#E5E2DC] bg-[#F3F1EC] py-16 lg:py-20 dark:border-[#2B323D] dark:bg-[#15191F]"
     >
       <div className="mx-auto max-w-[840px] px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-wider text-[#B85D3B] uppercase">
+          <p className="text-xs font-semibold tracking-wider text-[#B85D3B] uppercase dark:text-[#E08A68]">
             Direct Leasing Application
           </p>
-          <h2 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-[#181C20] sm:text-4xl">
+          <h2 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-[#181C20] sm:text-4xl dark:text-[#F3F1EC]">
             Apply Now
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#57606A]">
+          <p className="mt-3 text-base leading-relaxed text-[#57606A] dark:text-[#A0A8B3]">
             Complete the short application below. Submissions are logged directly on our leasing server and routed to{' '}
-            <strong className="font-semibold text-[#181C20]">{LEASING_EMAIL}</strong>{' '}
+            <strong className="font-semibold text-[#181C20] dark:text-[#F3F1EC]">{LEASING_EMAIL}</strong>{' '}
             for review within <strong>1&ndash;2 business days</strong>. All occupants aged 18 and older must be listed and included on the lease.
           </p>
         </div>
 
         {/* Selected Door Header Bar */}
         {activeDoor && !submission && (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#B85D3B]/40 bg-white px-5 py-3.5">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#B85D3B]/40 bg-white px-5 py-3.5 dark:border-[#E08A68]/40 dark:bg-[#1A1F27]">
             <div>
-              <span className="block text-[11px] font-semibold tracking-wider text-[#B85D3B] uppercase">
+              <span className="block text-[11px] font-semibold tracking-wider text-[#B85D3B] uppercase dark:text-[#E08A68]">
                 Selected Residence
               </span>
-              <strong className="font-display text-sm font-bold text-[#181C20]">
+              <strong className="font-display text-sm font-bold text-[#181C20] dark:text-[#F3F1EC]">
                 Applying for: {activeDoor.id} ({activeDoor.floor === 'upstairs' ? 'Upstairs' : 'Downstairs'} &middot; $1,995/mo + $105 fees = $2,100/mo)
               </strong>
             </div>
-            <span className="text-xs font-semibold text-[#2A604F]">
+            <span className="text-xs font-semibold text-[#2A604F] dark:text-[#5DC4A1]">
               1&ndash;2 Business Day Review
             </span>
           </div>
         )}
 
         {!submission ? (
-          <div className="mt-5 rounded-2xl border border-[#E5E2DC] bg-white p-6 sm:p-8">
+          <div className="mt-5 rounded-2xl border border-[#E5E2DC] bg-white p-6 sm:p-8 dark:border-[#2B323D] dark:bg-[#1A1F27]">
             {availableDoors.length === 0 ? (
               <div className="py-6 text-center">
-                <p className="font-display text-lg font-bold text-[#181C20]">
+                <p className="font-display text-lg font-bold text-[#181C20] dark:text-[#F3F1EC]">
                   All 8 Doors Are Currently Leased
                 </p>
-                <p className="mt-2 text-sm text-[#57606A]">
+                <p className="mt-2 text-sm text-[#57606A] dark:text-[#A0A8B3]">
                   Please email{' '}
                   <a
                     href={`mailto:${LEASING_EMAIL}`}
-                    className="font-semibold text-[#B85D3B] underline"
+                    className="font-semibold text-[#B85D3B] underline dark:text-[#E08A68]"
                   >
                     {LEASING_EMAIL}
                   </a>{' '}
@@ -247,7 +247,7 @@ export function ApplicationSection({
             ) : (
               <>
                 <div>
-                  <span className="block text-xs font-semibold tracking-wide text-[#57606A] uppercase">
+                  <span className="block text-xs font-semibold tracking-wide text-[#57606A] uppercase dark:text-[#A0A8B3]">
                     Quick-Pick an Available Door
                   </span>
                   <div className="mt-2.5 flex flex-wrap gap-2">
@@ -260,8 +260,8 @@ export function ApplicationSection({
                           onClick={() => onSelectUnit(door.id)}
                           className={`rounded-lg border px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors duration-150 ${
                             isActive
-                              ? 'border-[#B85D3B] bg-[#B85D3B] text-white'
-                              : 'border-[#E5E2DC] bg-[#FAF9F6] text-[#181C20] hover:border-[#B85D3B]'
+                              ? 'border-[#B85D3B] bg-[#B85D3B] text-white dark:border-[#C66B49] dark:bg-[#C66B49]'
+                              : 'border-[#E5E2DC] bg-[#FAF9F6] text-[#181C20] hover:border-[#B85D3B] dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC] dark:hover:border-[#E08A68]'
                           }`}
                         >
                           {door.id} ({door.floor === 'upstairs' ? 'Upstairs' : 'Downstairs'})
@@ -275,7 +275,7 @@ export function ApplicationSection({
                   {errorMsg && (
                     <div
                       role="alert"
-                      className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-900"
+                      className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-900 dark:border-red-800/70 dark:bg-red-950/50 dark:text-red-200"
                     >
                       {errorMsg}
                     </div>
@@ -285,7 +285,7 @@ export function ApplicationSection({
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="unit-select"
-                        className="block text-xs font-semibold text-[#181C20]"
+                        className="block text-xs font-semibold text-[#181C20] dark:text-[#F3F1EC]"
                       >
                         Preferred Available Apartment Door *
                       </label>
@@ -294,7 +294,7 @@ export function ApplicationSection({
                         value={activeDoor?.id || ''}
                         onChange={(e) => onSelectUnit(e.target.value)}
                         required
-                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] focus:border-[#B85D3B] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] focus:border-[#B85D3B] focus:bg-white focus:outline-none dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC] dark:focus:border-[#E08A68] dark:focus:bg-[#161B22]"
                       >
                         {availableDoors.map((door) => (
                           <option key={door.id} value={door.id}>
@@ -311,7 +311,7 @@ export function ApplicationSection({
                     <div>
                       <label
                         htmlFor="full-name"
-                        className="block text-xs font-semibold text-[#181C20]"
+                        className="block text-xs font-semibold text-[#181C20] dark:text-[#F3F1EC]"
                       >
                         Primary Applicant Full Legal Name *
                       </label>
@@ -322,14 +322,14 @@ export function ApplicationSection({
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Jane Doe"
-                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] focus:border-[#B85D3B] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] placeholder:text-[#8A939E] focus:border-[#B85D3B] focus:bg-white focus:outline-none dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC] dark:placeholder:text-[#6E7781] dark:focus:border-[#E08A68] dark:focus:bg-[#161B22]"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="applicant-age"
-                        className="block text-xs font-semibold text-[#181C20]"
+                        className="block text-xs font-semibold text-[#181C20] dark:text-[#F3F1EC]"
                       >
                         Primary Applicant Age *
                       </label>
@@ -342,14 +342,14 @@ export function ApplicationSection({
                         value={applicantAge}
                         onChange={(e) => setApplicantAge(e.target.value)}
                         placeholder="e.g., 29"
-                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] focus:border-[#B85D3B] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] placeholder:text-[#8A939E] focus:border-[#B85D3B] focus:bg-white focus:outline-none dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC] dark:placeholder:text-[#6E7781] dark:focus:border-[#E08A68] dark:focus:bg-[#161B22]"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="email"
-                        className="block text-xs font-semibold text-[#181C20]"
+                        className="block text-xs font-semibold text-[#181C20] dark:text-[#F3F1EC]"
                       >
                         Email Address *
                       </label>
@@ -360,14 +360,14 @@ export function ApplicationSection({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="jane@example.com"
-                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] focus:border-[#B85D3B] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] placeholder:text-[#8A939E] focus:border-[#B85D3B] focus:bg-white focus:outline-none dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC] dark:placeholder:text-[#6E7781] dark:focus:border-[#E08A68] dark:focus:bg-[#161B22]"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="phone"
-                        className="block text-xs font-semibold text-[#181C20]"
+                        className="block text-xs font-semibold text-[#181C20] dark:text-[#F3F1EC]"
                       >
                         Phone Number *
                       </label>
@@ -378,14 +378,14 @@ export function ApplicationSection({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="(602) 555-0199"
-                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] focus:border-[#B85D3B] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] placeholder:text-[#8A939E] focus:border-[#B85D3B] focus:bg-white focus:outline-none dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC] dark:placeholder:text-[#6E7781] dark:focus:border-[#E08A68] dark:focus:bg-[#161B22]"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="move-in"
-                        className="block text-xs font-semibold text-[#181C20]"
+                        className="block text-xs font-semibold text-[#181C20] dark:text-[#F3F1EC]"
                       >
                         Desired Move-In Date *
                       </label>
@@ -395,14 +395,14 @@ export function ApplicationSection({
                         required
                         value={moveInDate}
                         onChange={(e) => setMoveInDate(e.target.value)}
-                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] focus:border-[#B85D3B] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] focus:border-[#B85D3B] focus:bg-white focus:outline-none dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC] dark:focus:border-[#E08A68] dark:focus:bg-[#161B22]"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="occupants"
-                        className="block text-xs font-semibold text-[#181C20]"
+                        className="block text-xs font-semibold text-[#181C20] dark:text-[#F3F1EC]"
                       >
                         Total Number of Occupants *
                       </label>
@@ -411,7 +411,7 @@ export function ApplicationSection({
                         required
                         value={occupants}
                         onChange={(e) => setOccupants(e.target.value)}
-                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] focus:border-[#B85D3B] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] focus:border-[#B85D3B] focus:bg-white focus:outline-none dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC] dark:focus:border-[#E08A68] dark:focus:bg-[#161B22]"
                       >
                         <option value="1 Occupant">1 Occupant</option>
                         <option value="2 Occupants">2 Occupants</option>
@@ -424,7 +424,7 @@ export function ApplicationSection({
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="co-applicants"
-                        className="block text-xs font-semibold text-[#181C20]"
+                        className="block text-xs font-semibold text-[#181C20] dark:text-[#F3F1EC]"
                       >
                         Names &amp; Ages of All Other Occupants (Required &mdash; Anyone 18+ Must Be on Lease) *
                       </label>
@@ -435,14 +435,14 @@ export function ApplicationSection({
                         value={coApplicants}
                         onChange={(e) => setCoApplicants(e.target.value)}
                         placeholder="List every additional occupant's full name and age (e.g., John Doe - Age 31, Emma Doe - Age 7). Write 'None' if applying solo."
-                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] focus:border-[#B85D3B] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] placeholder:text-[#8A939E] focus:border-[#B85D3B] focus:bg-white focus:outline-none dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC] dark:placeholder:text-[#6E7781] dark:focus:border-[#E08A68] dark:focus:bg-[#161B22]"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="income"
-                        className="block text-xs font-semibold text-[#181C20]"
+                        className="block text-xs font-semibold text-[#181C20] dark:text-[#F3F1EC]"
                       >
                         Combined Monthly Household Income *
                       </label>
@@ -453,14 +453,14 @@ export function ApplicationSection({
                         value={income}
                         onChange={(e) => setIncome(e.target.value)}
                         placeholder="e.g., $6,800 / month"
-                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] focus:border-[#B85D3B] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] placeholder:text-[#8A939E] focus:border-[#B85D3B] focus:bg-white focus:outline-none dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC] dark:placeholder:text-[#6E7781] dark:focus:border-[#E08A68] dark:focus:bg-[#161B22]"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="employer"
-                        className="block text-xs font-semibold text-[#181C20]"
+                        className="block text-xs font-semibold text-[#181C20] dark:text-[#F3F1EC]"
                       >
                         Current Employer / Occupation *
                       </label>
@@ -471,14 +471,14 @@ export function ApplicationSection({
                         value={employer}
                         onChange={(e) => setEmployer(e.target.value)}
                         placeholder="e.g., HonorHealth / RN"
-                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] focus:border-[#B85D3B] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] placeholder:text-[#8A939E] focus:border-[#B85D3B] focus:bg-white focus:outline-none dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC] dark:placeholder:text-[#6E7781] dark:focus:border-[#E08A68] dark:focus:bg-[#161B22]"
                       />
                     </div>
 
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="notes"
-                        className="block text-xs font-semibold text-[#181C20]"
+                        className="block text-xs font-semibold text-[#181C20] dark:text-[#F3F1EC]"
                       >
                         Additional Notes or Questions
                       </label>
@@ -488,19 +488,19 @@ export function ApplicationSection({
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="Preferred tour times, questions about the $1,995 base rent + $105 monthly fees ($2,100 total), or lease term preferences..."
-                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] focus:border-[#B85D3B] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#181C20] placeholder:text-[#8A939E] focus:border-[#B85D3B] focus:bg-white focus:outline-none dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC] dark:placeholder:text-[#6E7781] dark:focus:border-[#E08A68] dark:focus:bg-[#161B22]"
                       />
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E2DC] pt-5">
-                    <p className="text-xs text-[#57606A]">
-                      Sent to <strong className="text-[#181C20]">{LEASING_EMAIL}</strong> &middot; No pets permitted &middot; All 18+ adults on lease
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E2DC] pt-5 dark:border-[#2B323D]">
+                    <p className="text-xs text-[#57606A] dark:text-[#A0A8B3]">
+                      Sent to <strong className="text-[#181C20] dark:text-[#F3F1EC]">{LEASING_EMAIL}</strong> &middot; No pets permitted &middot; All 18+ adults on lease
                     </p>
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="rounded-lg bg-[#B85D3B] px-6 py-3 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#9E4C2E] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B85D3B]"
+                      className="rounded-lg bg-[#B85D3B] px-6 py-3 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#9E4C2E] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B85D3B] dark:bg-[#C66B49] dark:hover:bg-[#B25A39]"
                     >
                       {submitting
                         ? 'Submitting Application...'
@@ -512,30 +512,30 @@ export function ApplicationSection({
             )}
           </div>
         ) : (
-          <div className="mt-5 rounded-2xl border-2 border-[#2A604F] bg-white p-6 sm:p-8">
+          <div className="mt-5 rounded-2xl border-2 border-[#2A604F] bg-white p-6 sm:p-8 dark:border-[#5DC4A1] dark:bg-[#1A1F27]">
             <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#2A604F] text-white">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#2A604F] text-white dark:bg-[#5DC4A1] dark:text-[#111418]">
                 <Check className="h-5 w-5 stroke-[2.5]" />
               </div>
               <div>
-                <p className="text-xs font-semibold tracking-wider text-[#2A604F] uppercase">
+                <p className="text-xs font-semibold tracking-wider text-[#2A604F] uppercase dark:text-[#5DC4A1]">
                   Application Recorded &middot; Reference{' '}
                   <span className="font-mono-tabular">{submission.applicationId}</span>
                 </p>
-                <h3 className="mt-1 font-display text-xl font-extrabold text-[#181C20]">
+                <h3 className="mt-1 font-display text-xl font-extrabold text-[#181C20] dark:text-[#F3F1EC]">
                   Application Received for {activeDoor?.id || 'Your Selected Unit'}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#57606A]">
-                  Thank you, <strong className="text-[#181C20]">{fullName}</strong>. Your application is securely recorded in our leasing system and routed to{' '}
-                  <strong className="text-[#181C20]">{submission.leasingEmail}</strong>. Our leasing team will review it and reach out within <strong>1&ndash;2 business days</strong>.
+                <p className="mt-1.5 text-sm leading-relaxed text-[#57606A] dark:text-[#A0A8B3]">
+                  Thank you, <strong className="text-[#181C20] dark:text-[#F3F1EC]">{fullName}</strong>. Your application is securely recorded in our leasing system and routed to{' '}
+                  <strong className="text-[#181C20] dark:text-[#F3F1EC]">{submission.leasingEmail}</strong>. Our leasing team will review it and reach out within <strong>1&ndash;2 business days</strong>.
                 </p>
-                <p className="mt-2 text-xs text-[#57606A]">
+                <p className="mt-2 text-xs text-[#57606A] dark:text-[#A0A8B3]">
                   Delivery status: {submission.deliveryNote}
                 </p>
               </div>
             </div>
 
-            <pre className="font-mono-tabular mt-5 overflow-x-auto rounded-xl border border-[#E5E2DC] bg-[#FAF9F6] p-4 text-xs leading-relaxed whitespace-pre-wrap text-[#181C20]">
+            <pre className="font-mono-tabular mt-5 overflow-x-auto rounded-xl border border-[#E5E2DC] bg-[#FAF9F6] p-4 text-xs leading-relaxed whitespace-pre-wrap text-[#181C20] dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC]">
               {submission.summary}
             </pre>
 
@@ -543,7 +543,7 @@ export function ApplicationSection({
               <button
                 type="button"
                 onClick={handleCopySummary}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#E5E2DC] bg-white px-4 py-2.5 text-xs font-semibold text-[#181C20] whitespace-nowrap transition-colors duration-150 hover:border-[#B85D3B]"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#E5E2DC] bg-white px-4 py-2.5 text-xs font-semibold text-[#181C20] whitespace-nowrap transition-colors duration-150 hover:border-[#B85D3B] dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC] dark:hover:border-[#E08A68]"
               >
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                 {copied ? 'Copied Summary' : 'Copy Copy for Your Records'}
@@ -553,7 +553,7 @@ export function ApplicationSection({
                 href={submission.gmailUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E2DC] bg-white px-4 py-2.5 text-xs font-semibold text-[#57606A] whitespace-nowrap transition-colors duration-150 hover:border-[#B85D3B] hover:text-[#181C20]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E2DC] bg-white px-4 py-2.5 text-xs font-semibold text-[#57606A] whitespace-nowrap transition-colors duration-150 hover:border-[#B85D3B] hover:text-[#181C20] dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#A0A8B3] dark:hover:border-[#E08A68] dark:hover:text-[#F3F1EC]"
               >
                 Optional: Open Copy in Gmail
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -562,7 +562,7 @@ export function ApplicationSection({
               <button
                 type="button"
                 onClick={handleReset}
-                className="ml-auto rounded-lg bg-[#181C20] px-4 py-2.5 text-xs font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#2A3037]"
+                className="ml-auto rounded-lg bg-[#181C20] px-4 py-2.5 text-xs font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#2A3037] dark:bg-[#F3F1EC] dark:text-[#181C20] dark:hover:bg-white"
               >
                 Submit Another Application
               </button>

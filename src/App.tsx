@@ -17,6 +17,25 @@ export default function App() {
   const [units, setUnits] = useState<DoorUnit[]>(INITIAL_UNITS);
   const [selectedUnitId, setSelectedUnitId] = useState<string>('Unit 2');
   const [portalOpen, setPortalOpen] = useState<boolean>(false);
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    if (typeof document !== 'undefined') {
+      return document.documentElement.classList.contains('dark');
+    }
+    return false;
+  });
+
+  const handleToggleDark = () => {
+    setIsDark((prev) => {
+      const next = !prev;
+      document.documentElement.classList.toggle('dark', next);
+      try {
+        localStorage.setItem('loft22-theme', next ? 'dark' : 'light');
+      } catch {
+        // Ignore storage restrictions
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     let active = true;
@@ -69,8 +88,8 @@ export default function App() {
   const openCount = units.filter((u) => u.available).length;
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#181C20]">
-      <Navbar />
+    <div className="min-h-screen bg-[#FAF9F6] text-[#181C20] transition-colors duration-200 dark:bg-[#111418] dark:text-[#F3F1EC]">
+      <Navbar isDark={isDark} onToggleDark={handleToggleDark} />
 
       <main>
         <HeroSection openCount={openCount} />
@@ -92,7 +111,7 @@ export default function App() {
         />
       </main>
 
-      <footer className="bg-[#181C20] py-10 text-[#E5E2DC]">
+      <footer className="border-t border-transparent bg-[#181C20] py-10 text-[#E5E2DC] dark:border-[#2B323D] dark:bg-[#0B0D10]">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-4 px-5 sm:px-8">
           <div>
             <p className="font-display text-base font-bold text-white">

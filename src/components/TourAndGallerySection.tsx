@@ -81,29 +81,29 @@ export function TourAndGallerySection() {
   return (
     <section
       id="tour"
-      className="border-y border-[#E5E2DC] bg-[#F3F1EC] py-16 lg:py-20"
+      className="border-y border-[#E5E2DC] bg-[#F3F1EC] py-16 lg:py-20 dark:border-[#2B323D] dark:bg-[#15191F]"
     >
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-wider text-[#B85D3B] uppercase">
+          <p className="text-xs font-semibold tracking-wider text-[#B85D3B] uppercase dark:text-[#E08A68]">
             Virtual Walkthrough &amp; Gallery
           </p>
-          <h2 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-[#181C20] sm:text-4xl">
+          <h2 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-[#181C20] sm:text-4xl dark:text-[#F3F1EC]">
             Video Tour &amp; 5-Room Interior Showcase
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#57606A]">
+          <p className="mt-3 text-base leading-relaxed text-[#57606A] dark:text-[#A0A8B3]">
             Walk through the open floor plan in our quick video tour or inspect each room below. Click any photo card to expand full-screen.
           </p>
         </div>
 
         {/* Video Walkthrough Card */}
-        <div className="mt-8 rounded-2xl border border-[#E5E2DC] bg-white p-5 sm:p-6">
+        <div className="mt-8 rounded-2xl border border-[#E5E2DC] bg-white p-5 sm:p-6 dark:border-[#2B323D] dark:bg-[#1A1F27]">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h3 className="font-display text-lg font-bold text-[#181C20]">
+              <h3 className="font-display text-lg font-bold text-[#181C20] dark:text-[#F3F1EC]">
                 Quick Video Walkthrough &mdash; 13400 N 22nd St
               </h3>
-              <p className="text-sm text-[#57606A]">
+              <p className="text-sm text-[#57606A] dark:text-[#A0A8B3]">
                 Full interior look at the open kitchen, living room, bedrooms, and modern bath
               </p>
             </div>
@@ -111,7 +111,7 @@ export function TourAndGallerySection() {
               <button
                 type="button"
                 onClick={() => setPortraitMode((prev) => !prev)}
-                className="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs font-semibold text-[#181C20] whitespace-nowrap transition-colors duration-150 hover:border-[#B85D3B] hover:text-[#B85D3B]"
+                className="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs font-semibold text-[#181C20] whitespace-nowrap transition-colors duration-150 hover:border-[#B85D3B] hover:text-[#B85D3B] dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC] dark:hover:border-[#E08A68] dark:hover:text-[#E08A68]"
               >
                 {portraitMode ? 'Switch to Widescreen (16:9)' : 'Switch to Tall / Phone View'}
               </button>
@@ -119,7 +119,7 @@ export function TourAndGallerySection() {
                 href={VIDEO_SHARE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E2DC] bg-white px-3.5 py-2 text-xs font-semibold text-[#181C20] whitespace-nowrap transition-colors duration-150 hover:border-[#B85D3B] hover:text-[#B85D3B]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E2DC] bg-white px-3.5 py-2 text-xs font-semibold text-[#181C20] whitespace-nowrap transition-colors duration-150 hover:border-[#B85D3B] hover:text-[#B85D3B] dark:border-[#2B323D] dark:bg-[#111418] dark:text-[#F3F1EC] dark:hover:border-[#E08A68] dark:hover:text-[#E08A68]"
               >
                 Open Full Screen
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -149,7 +149,7 @@ export function TourAndGallerySection() {
           <div
             role="tablist"
             aria-label="Filter Photos by Room"
-            className="inline-flex flex-wrap gap-1 rounded-xl border border-[#E5E2DC] bg-white p-1"
+            className="inline-flex flex-wrap gap-1 rounded-xl border border-[#E5E2DC] bg-white p-1 dark:border-[#2B323D] dark:bg-[#1A1F27]"
           >
             {(
               [
@@ -167,8 +167,8 @@ export function TourAndGallerySection() {
                 onClick={() => setRoomFilter(tab.key)}
                 className={`rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors duration-150 ${
                   roomFilter === tab.key
-                    ? 'bg-[#181C20] text-white'
-                    : 'text-[#57606A] hover:text-[#181C20]'
+                    ? 'bg-[#181C20] text-white dark:bg-[#F3F1EC] dark:text-[#181C20]'
+                    : 'text-[#57606A] hover:text-[#181C20] dark:text-[#A0A8B3] dark:hover:text-[#F3F1EC]'
                 }`}
               >
                 {tab.label}
@@ -186,7 +186,7 @@ export function TourAndGallerySection() {
                 key={photo.id}
                 type="button"
                 onClick={() => setLightboxIndex(realIndex)}
-                className="group flex flex-col overflow-hidden rounded-xl border border-[#E5E2DC] bg-white text-left transition-colors duration-150 hover:border-[#B85D3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B85D3B]"
+                className="group flex flex-col overflow-hidden rounded-xl border border-[#E5E2DC] bg-white text-left transition-colors duration-150 hover:border-[#B85D3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B85D3B] dark:border-[#2B323D] dark:bg-[#1A1F27] dark:hover:border-[#E08A68]"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <DriveImage
@@ -204,13 +204,13 @@ export function TourAndGallerySection() {
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <span className="text-xs font-semibold text-[#B85D3B]">
+                  <span className="text-xs font-semibold text-[#B85D3B] dark:text-[#E08A68]">
                     {photo.badge}
                   </span>
-                  <h3 className="mt-1 font-display text-base font-bold text-[#181C20]">
+                  <h3 className="mt-1 font-display text-base font-bold text-[#181C20] dark:text-[#F3F1EC]">
                     {photo.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#57606A]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#57606A] dark:text-[#A0A8B3]">
                     {photo.desc}
                   </p>
                 </div>
@@ -231,9 +231,9 @@ export function TourAndGallerySection() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-4xl overflow-hidden rounded-2xl bg-white"
+            className="w-full max-w-4xl overflow-hidden rounded-2xl border border-transparent bg-white dark:border-[#2B323D] dark:bg-[#1A1F27]"
           >
-            <div className="relative aspect-[16/10] w-full bg-[#EAE6DF]">
+            <div className="relative aspect-[16/10] w-full bg-[#EAE6DF] dark:bg-[#111418]">
               <DriveImage
                 src={activeLightboxPhoto.imgUrl}
                 fallbackSrc={activeLightboxPhoto.fallbackUrl}
@@ -265,23 +265,23 @@ export function TourAndGallerySection() {
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E2DC] px-6 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E2DC] px-6 py-4 dark:border-[#2B323D]">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold text-[#B85D3B]">
+                <p className="text-xs font-semibold text-[#B85D3B] dark:text-[#E08A68]">
                   {activeLightboxPhoto.badge} &middot; Photo {lightboxIndex + 1} of{' '}
                   {ROOM_PHOTOS.length}
                 </p>
-                <h3 className="font-display text-base font-bold text-[#181C20]">
+                <h3 className="font-display text-base font-bold text-[#181C20] dark:text-[#F3F1EC]">
                   {activeLightboxPhoto.title}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#57606A]">
+                <p className="mt-1 text-xs leading-relaxed text-[#57606A] dark:text-[#A0A8B3]">
                   {activeLightboxPhoto.desc}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setLightboxIndex(null)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#181C20] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2A3037]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#181C20] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2A3037] dark:bg-[#F3F1EC] dark:text-[#181C20] dark:hover:bg-white"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
                 Close

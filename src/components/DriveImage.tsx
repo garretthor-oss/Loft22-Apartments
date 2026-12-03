@@ -32,7 +32,7 @@ export function DriveImage({
   const activeSrc = stage === 'primary' ? src : fallbackSrc;
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#EAE6DF]">
+    <div className="relative h-full w-full overflow-hidden bg-[#EAE6DF] dark:bg-[#111418]">
       <ArchitecturalFallbackSvg kind={fallbackKind} label={alt} />
       {stage !== 'svg' && (
         <img
