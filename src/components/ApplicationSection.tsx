@@ -86,10 +86,11 @@ export function ApplicationSection({
       // Static hosting (Netlify): submit directly via Netlify Forms
       const formBody = new URLSearchParams({
         'form-name': 'rental-application',
+        subject: `Rental Application: ${activeDoor.id} (${activeDoor.floorLabel}) - ${fullName.trim()}`,
         Selected_Unit: `${activeDoor.id} (${activeDoor.floorLabel})`,
         Primary_Applicant_Name: fullName.trim(),
         Primary_Applicant_Age: String(Number(applicantAge)),
-        Email_Address: email.trim(),
+        email: email.trim(),
         Phone_Number: phone.trim(),
         Desired_Move_In_Date: moveInDate,
         Number_of_Occupants: occupants,
